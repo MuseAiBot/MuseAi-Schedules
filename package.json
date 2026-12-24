@@ -1,0 +1,8 @@
+{
+  "name": "museai-schedules",
+  "version": "0.1.0",
+  "description": "Universal AI schedule template in Markdown. The .md is the schedule.",
+  "main": "src/schedule.js",
+  "license": "MIT",
+  "scripts": { "check": "node --check app.js && node --check src/schedule.js" }
+}
