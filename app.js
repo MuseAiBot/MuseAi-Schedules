@@ -41,3 +41,33 @@ function render(){
   }).join("");
 }
 document.addEventListener("DOMContentLoaded",()=>{ render(); setInterval(render,30000); });
+
+const SCHEDULE_RULES = {
+  kinds: ["automatic", "manual", "reminder"],
+  requiredFields: ["hours", "task", "workflow", "goal", "endCondition", "reportDestination"],
+  archiveAfterFailedAttempts: 101,
+  reportRule: "done with a link, or missed with the reason"
+};
+function validateEntry(entry) {
+  const missing = SCHEDULE_RULES.requiredFields.filter((field) => !entry[field]);
+  return { valid: missing.length === 0, missing };
+}
+function failureReport(entry, why, issue, dateTime) {
+  return {
+    task: entry.task,
+    why,
+    issue,
+    dateTime,
+    attemptsLeft: SCHEDULE_RULES.archiveAfterFailedAttempts - (entry.failedAttempts || 0)
+  };
+}
+function sortPastDueFirst(slots, now) {
+  return [...slots].sort((a, b) => {
+    const aPast = toMinutes(a[0]) <= now ? 0 : 1;
+    const bPast = toMinutes(b[0]) <= now ? 0 : 1;
+    return aPast - bPast || toMinutes(a[0]) - toMinutes(b[0]);
+  });
+}
+if (typeof module !== "undefined") {
+  module.exports = { ROTATION, toMinutes, validateEntry, failureReport, sortPastDueFirst, SCHEDULE_RULES };
+}
