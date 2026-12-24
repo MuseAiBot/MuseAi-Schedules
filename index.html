@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuseAi-Schedules — The .md Is The Schedule</title>
+<meta name="description" content="Universal AI schedule template in Markdown. Hours plus tasks. ON 15.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f5efe6;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.hero{min-height:100vh;background:linear-gradient(180deg,rgba(0,0,0,.25),#050505 88%),url(images/clock-timetable.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:4vw}
+h1{font-size:clamp(3.2rem,11vw,11rem);line-height:.82;margin:0;text-transform:uppercase;letter-spacing:-.04em}
+h1 em{color:#ff2a1a;font-style:normal}.rule{font-size:clamp(1.2rem,3vw,2.4rem);max-width:900px}
+.meta{display:flex;gap:2rem;flex-wrap:wrap;font-size:1.1rem;text-transform:uppercase}.meta b{color:#ffb000}
+section{padding:4vw}.next{font-size:clamp(2rem,6vw,5rem);color:#ffb000;font-weight:900;text-transform:uppercase}
+#slots{list-style:none;padding:0;margin:2rem 0;columns:2;column-gap:3rem}
+#slots li{break-inside:avoid;display:flex;gap:1rem;padding:.65rem 0;border-bottom:1px solid #33110d;font-size:1.05rem}
+#slots span{color:#ff6b5e;min-width:6.5rem;font-weight:700}#slots li.past{opacity:.42}
+#slots li.next{background:#2a0703;outline:1px solid #ff2a1a;padding-left:.5rem}
+img.wide{width:100%;height:70vh;object-fit:cover;display:block}
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.laws div{border-top:6px solid #ff2a1a;padding:1rem 0;font-size:1.2rem}
+a{color:#ffb000}footer{padding:4vw;text-transform:uppercase}
+@media(max-width:700px){#slots{columns:1}}
+</style></head><body>
+<header class="hero"><div class="meta"><span>ON <b>15</b> schedules</span><span id="clock">EST</span><span>Everything else OFF</span></div>
+<h1>The .md<br>is the<br><em>schedule</em></h1>
+<p class="rule">Hours plus tasks, on the .md, or it is not on the schedule. Automatic. Manual. Reminder. Workflow, goal, end condition, report destination, every entry.</p></header>
+<section><p>Next due</p><div class="next" id="next">Loading</div><ol id="slots"></ol></section>
+<img class="wide" src="images/operator-desk.jpg" alt="AI operator schedule desk at night">
+<section><h2>Failure law</h2><div class="laws">
+<div>Every due slot: done <b>with a link</b>, or missed <b>with the reason</b>.</div>
+<div>Past-due goes to the top. 2 past-due = 2 now.</div>
+<div>Unable to deliver: state why, the issue, date and time.</div>
+<div>Not amended, not revoked: archive after over 100 attempts. Archive is not delete.</div>
+</div><p><a href="UNIVERSAL-AI-SCHEDULE-TEMPLATE.md">Universal template</a> · <a href="all-schedules.md">All Schedules ON 15</a> · <a href="SCHEDULES.md">Collected entries</a></p></section>
+<footer>MuseAi-Schedules · Approved Dec 24, 2026</footer>
+<script src="app.js"></script></body></html>
